@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Guy Levy</title>
+    <meta name="author" content="Guy Levy">
+    <meta name="description" content="Guy Levy — MSc student in Computer Science at Tel Aviv University, working on 3D reconstruction and generation.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <meta property="og:title" content="Guy Levy">
+    <meta property="og:description" content="MSc student in Computer Science at Tel Aviv University, working on 3D reconstruction and generation.">
+    <meta property="og:image" content="https://guy-levy.github.io/images/GuyLevy.jpg">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://guy-levy.github.io/">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" type="text/css" href="stylesheet.css">
+    <style>
+      .page { min-height: 100vh; box-sizing: border-box; display: flex; flex-direction: column; }
+      .site-footer { margin-top: auto; padding-top: 18px; text-align: center; }
+      .one.split::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: #bbbbbb; }
+    </style>
+  </head>
+
+  <body>
+    <main class="page">
+      <header class="bio">
+        <div class="bio-text">
+          <h1 class="name">Guy Levy</h1>
+          <p>
+            I'm an MSc student in Computer Science at <a href="https://english.tau.ac.il/">Tel Aviv University</a>, advised by <a href="https://danielcohenor.com/">Daniel Cohen-Or</a>.
+            I am interested in 3D vision and graphics and generative modeling.
+          </p>
+          <p>
+            Before joining the lab I worked as a software engineer on the Core Operating Systems team at Apple.
+            I hold a BSc in Computer Science and Psychology (Neuroscience track) from Tel Aviv University.
+          </p>
+          <p class="bio-links">
+            <a href="mailto:guy1levy@gmail.com">Email</a> &nbsp;/&nbsp;
+            <a href="https://scholar.google.com/citations?user=sgQunoAAAAAJ&amp;hl=en">Scholar</a> &nbsp;/&nbsp;
+            <a href="https://x.com/guy1levy">X</a> &nbsp;/&nbsp;
+            <a href="https://www.linkedin.com/in/guy-levy-883jsbcuje">LinkedIn</a> &nbsp;/&nbsp;
+            <a href="https://github.com/Guy-Levy/">GitHub</a>
+          </p>
+        </div>
+        <div class="bio-photo">
+          <a href="images/GuyLevy.jpg"><img src="images/GuyLevy.jpg" alt="Guy Levy" width="400" height="400"></a>
+        </div>
+      </header>
+
+      <section class="section-header">
+        <h2>Research</h2>
+        <p>
+          I'm interested in 3D vision and graphics, in particular feed-forward and generative 3D reconstruction.
+        </p>
+      </section>
+
+      <section class="papers">
+        <article class="paper">
+          <div class="paper-media">
+            <div class="one">
+              <video class="hover-play" muted loop playsinline preload="metadata" poster="images/flowsplat.jpg" width="160" height="160" aria-label="FlowSplat reconstruction with 1M Gaussians (upper left) and its density visualization (lower right)">
+                <source src="images/flowsplat.mp4" type="video/mp4">
+              </video>
+            </div>
+          </div>
+          <div class="paper-info">
+            <a href="https://arxiv.org/abs/2611.41893" class="papertitle">FlowSplat: Global Gaussian Allocation for Sparse-View Reconstruction Using Normalizing Flows</a>
+            <div class="paper-authors"><strong>Guy Levy</strong>, <a href="https://danacohen95.github.io/">Dana Cohen-Bar</a>, <a href="https://dorverbin.github.io/">Dor Verbin</a>, <a href="https://orpatashnik.github.io/">Or Patashnik</a>, <a href="https://danielcohenor.com/">Daniel Cohen-Or</a></div>
+            <div class="paper-venue"><em>arXiv</em>, 2026</div>
+            <div class="paper-links"><a href="https://arxiv.org/abs/2611.41893">arXiv</a></div>
+            <p class="paper-desc">Feed-forward 3D Gaussian Splatting reconstruction that learns where to place primitives using normalizing flows.</p>
+          </div>
+        </article>
+        <article class="paper">
+          <div class="paper-media">
+            <div class="one split">
+              <video class="hover-play" muted loop playsinline preload="metadata" poster="images/shapeup.jpg" width="160" height="160" aria-label="ShapeUP: two 3D objects before (left) and after (right) editing">
+                <source src="images/shapeup.mp4" type="video/mp4">
+              </video>
+            </div>
+          </div>
+          <div class="paper-info">
+            <a href="https://arxiv.org/abs/2602.05676" class="papertitle">ShapeUP: Scalable Image-Conditioned 3D Editing</a>
+            <div class="paper-authors"><span class="author">Inbar Gat</span>, <a href="https://danacohen95.github.io/">Dana Cohen-Bar</a>, <strong>Guy Levy</strong>, <a href="https://eladrich.github.io/">Elad Richardson</a>, <a href="https://danielcohenor.com/">Daniel Cohen-Or</a></div>
+            <div class="paper-venue"><em>SIGGRAPH</em>, 2026</div>
+            <div class="paper-links"><a href="https://inbar-2344.github.io/ShapeUp-page/">project page</a> / <a href="https://arxiv.org/abs/2602.05676">arXiv</a></div>
+            <p class="paper-desc">A scalable image-conditioned 3D editing framework that adapts a pretrained 3D diffusion transformer in native 3D latent space.</p>
+          </div>
+        </article>
+      </section>
+
+      <footer class="site-footer">
+        <p>
+          Based on <a href="https://jonbarron.info/">Jon Barron's website</a>.
+        </p>
+      </footer>
+    </main>
+
+    <script>
+      document.querySelectorAll('video.hover-play').forEach(function(video) {
+        var card = video.closest('.paper') || video;
+        function start() { video.play().catch(function() {}); }
+        function stop() { video.pause(); video.currentTime = 0; }
+        if (window.matchMedia('(hover: hover)').matches) {
+          card.addEventListener('mouseenter', start);
+          card.addEventListener('mouseleave', stop);
+        } else {
+          video.addEventListener('click', function() { video.paused ? start() : stop(); });
+        }
+      });
+    </script>
+  </body>
+</html>
