@@ -18,6 +18,8 @@
       .page { min-height: 100vh; box-sizing: border-box; display: flex; flex-direction: column; }
       .site-footer { margin-top: auto; padding-top: 18px; text-align: center; }
       .one.split::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: #bbbbbb; }
+      .one.diag canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; }
+      .one.diag.ready canvas { opacity: 1; }
     </style>
   </head>
 
@@ -57,10 +59,9 @@
       <section class="papers">
         <article class="paper">
           <div class="paper-media">
-            <div class="one">
-              <video class="hover-play" muted loop playsinline preload="metadata" poster="images/flowsplat.jpg" width="160" height="160" aria-label="FlowSplat reconstruction with 1M Gaussians (upper left) and its density visualization (lower right)">
-                <source src="images/flowsplat.mp4" type="video/mp4">
-              </video>
+            <div class="one diag" data-pair="images/flowsplat_furniture_pair.mp4">
+              <img src="images/flowsplat_furniture.jpg" alt="FlowSplat reconstruction with 1M Gaussians (upper left) and its density visualization (lower right)" width="160" height="160">
+              <canvas width="480" height="480" aria-hidden="true"></canvas>
             </div>
           </div>
           <div class="paper-info">
@@ -106,6 +107,54 @@
           card.addEventListener('mouseleave', stop);
         } else {
           video.addEventListener('click', function() { video.paused ? start() : stop(); });
+        }
+      });
+
+      document.querySelectorAll('.one.diag').forEach(function(thumb) {
+        var canvas = thumb.querySelector('canvas'), ctx = canvas.getContext('2d'), S = canvas.width;
+        var card = thumb.closest('.paper') || thumb;
+        var video = document.createElement('video');
+        video.muted = true; video.loop = true; video.playsInline = true; video.preload = 'auto';
+        video.setAttribute('muted', ''); video.setAttribute('playsinline', '');
+        video.style.cssText = 'position:absolute;width:1px;height:1px;opacity:0;pointer-events:none';
+        video.src = thumb.dataset.pair;
+        thumb.appendChild(video);
+        var cur = 1, target = 1, playing = false, raf = 0;
+        function draw() {
+          if (video.readyState < 2) return;
+          var L = cur * S;
+          ctx.drawImage(video, 0, 0, S, S, 0, 0, S, S);
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(L + S, -S); ctx.lineTo(3 * S, -S); ctx.lineTo(3 * S, 3 * S); ctx.lineTo(-S, 3 * S); ctx.lineTo(-S, L + S);
+          ctx.closePath(); ctx.clip();
+          ctx.drawImage(video, S, 0, S, S, 0, 0, S, S);
+          ctx.restore();
+          thumb.classList.add('ready');
+        }
+        function tick() {
+          raf = 0;
+          cur += (target - cur) * 0.3;
+          if (Math.abs(target - cur) < 0.002) cur = target;
+          draw();
+          if (playing || cur !== target) raf = requestAnimationFrame(tick);
+        }
+        function kick() { if (!raf) raf = requestAnimationFrame(tick); }
+        function start() { playing = true; video.play().catch(function() {}); kick(); }
+        function stop() { playing = false; video.pause(); video.currentTime = 0; kick(); }
+        video.addEventListener('loadeddata', draw);
+        video.addEventListener('seeked', draw);
+        if (window.matchMedia('(hover: hover)').matches) {
+          card.addEventListener('mouseenter', start);
+          card.addEventListener('mouseleave', stop);
+          thumb.addEventListener('mousemove', function(e) {
+            var r = thumb.getBoundingClientRect();
+            target = (e.clientX - r.left) / r.width + (e.clientY - r.top) / r.height;
+            kick();
+          });
+          thumb.addEventListener('mouseleave', function() { target = 1; kick(); });
+        } else {
+          thumb.addEventListener('click', function() { playing ? stop() : start(); });
         }
       });
     </script>
